@@ -1,7 +1,6 @@
 using { managed } from '@sap/cds/common';
-
 namespace sales;
 
-entity SalesOrderHeader: managed{
+entity SalesOrderHeaders: managed{
     key id: UUID;
 }
