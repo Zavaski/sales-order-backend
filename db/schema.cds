@@ -20,7 +20,7 @@ entity Customers {
     key id          :    UUID;
         firstName       : String(20);
         lastName        : String(100);
-        email           : Integer;
+        email           : String(255);
 }
 
 entity Products {

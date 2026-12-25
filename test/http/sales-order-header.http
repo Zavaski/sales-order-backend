@@ -1,4 +1,7 @@
 @baseUrl = http://localhost:4004/odata/v4/main
+@id = 1234
+@customerId = 1234
+@productId = 1234
 
 ###
 GET {{baseUrl}}/SalesOrderHeaders
@@ -9,15 +12,35 @@ POST {{baseUrl}}/SalesOrderHeaders
 Content-Type: application/json
 
 {
-    "id" : "1234"
+    "id" : "{{id}}",
+    "customer_id": "{{customerId}}",
+    "totalAMount": 15.20,
+    "items":[
+        {
+            "id": "0001",
+            "header_id" : "{{id}}",
+            "product_id" : "{{productId}}",
+            "quantity" : 10,
+            "price" : 16.40
+
+        },
+        {
+            "id": "0002",
+            "header_id" : "{{id}}",
+            "product_id" : "{{productId}}",
+            "quantity" : 24,
+            "price" : 14.40
+        }
+    ]
+
 }
 
 ###
-DELETE {{baseUrl}}/SalesOrderHeaders(1234)
+DELETE {{baseUrl}}/SalesOrderHeaders({{id}})
 Content-Type: application/json
 
 ###
-PUT {{baseUrl}}/SalesOrderHeaders(1234)
+PUT {{baseUrl}}/SalesOrderHeaders({{id}})
 Content-Type: application/json
 
 {
