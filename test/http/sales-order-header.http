@@ -46,3 +46,16 @@ Content-Type: application/json
 {
     "modifiedBy" : "Teste"
 }
+
+###
+GET {{baseUrl}}/SalesOrderHeaders?$expand=items
+Content-Type: application/json
+
+###
+GET {{baseUrl}}/SalesOrderHeaders?$expand=items,customer
+Content-Type: application/json
+
+
+###
+GET {{baseUrl}}/SalesOrderHeaders?$expand=items($expand=product)
+Content-Type: application/json
