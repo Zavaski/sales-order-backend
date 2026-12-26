@@ -25,3 +25,18 @@ Content-Type: application/json
 {
     "email" : "johann2.anton@moovi.com"
 }
+
+###
+# Buscando dados com $filter
+GET {{baseUrl}}/Customers?$filter=endswith(firstName,'-15835090') and email ne 'email-15835090'
+Content-Type: application/json
+
+###
+# Buscando dados com $search
+GET {{baseUrl}}/Customers?$search=firstName-9144090
+Content-Type: application/json
+
+###
+# Ordenando dados com $orderby
+GET {{baseUrl}}/Customers?$orderby=firstName desc,lastName
+Content-Type: application/json
