@@ -4,7 +4,7 @@ namespace sales;
 entity SalesOrderHeaders: managed{
     key id          :    UUID;
         customer        : Association to Customers;
-        totalAMount     : Decimal(15,2);
+        totalAmount     : Decimal(15,2);
         items           : Composition of many SalesOrderItems on items.header = $self;
 }
 

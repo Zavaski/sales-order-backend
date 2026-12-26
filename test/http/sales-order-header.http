@@ -47,15 +47,54 @@ Content-Type: application/json
     "modifiedBy" : "Teste"
 }
 
+
 ###
+# Buscar todos os pedidos maiores ou iguais a 2 milhões
+GET {{baseUrl}}/SalesOrderHeaders?$filter=totalAmount ge 2000000
+Content-Type: application/json
+
+###
+# Buscar todos os pedidos menores ou iguais a 200k
+GET {{baseUrl}}/SalesOrderHeaders?$filter=totalAmount le 200000
+Content-Type: application/json
+
+###
+# Expandindo os items
 GET {{baseUrl}}/SalesOrderHeaders?$expand=items
 Content-Type: application/json
 
 ###
+# Expandindo os items e customers
 GET {{baseUrl}}/SalesOrderHeaders?$expand=items,customer
 Content-Type: application/json
 
-
 ###
+# Expandindo os items, produtos e customers
 GET {{baseUrl}}/SalesOrderHeaders?$expand=items($expand=product)
 Content-Type: application/json
+
+###
+# Expandindo os items, produtos, customers e filtrando
+GET {{baseUrl}}/SalesOrderHeaders?$expand=items($expand=product;$filter=quantity le 30),customer
+Content-Type: application/json
+
+###
+# Selecionar somente customer e id do sales order header
+GET {{baseUrl}}/SalesOrderHeaders?$select=id,customer&$expand=customer($select=email)
+Content-Type: application/json
+
+###
+# Descobrindo a quantidade de registros
+GET {{baseUrl}}/SalesOrderHeaders/$count
+Content-Type: application/json
+
+###
+# Paginando os registros
+GET {{baseUrl}}/SalesOrderHeaders?$skip=2&$top=5
+Content-Type: application/json
+
+###
+# Buscando dados com $search
+GET {{baseUrl}}/SalesOrderHeaders?$search=5sn43@example
+Content-Type: application/json
+
