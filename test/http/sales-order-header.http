@@ -95,6 +95,6 @@ Content-Type: application/json
 
 ###
 # Buscando dados com $search
-GET {{baseUrl}}/SalesOrderHeaders?$search=5sn43@example
+GET {{baseUrl}}/SalesOrderHeaders?$search=1z8av@example.com
 Content-Type: application/json
 
